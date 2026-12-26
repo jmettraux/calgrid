@@ -4,7 +4,9 @@
 
 grey = '#777777'
 lightgrey = '#bbbbbb'
-side = '4mm'
+h = '3.0mm'
+w = '4.5mm'
+day_squares = 6
 
 puts "<!DOCTYPE html>"
 puts "<html>"
@@ -12,27 +14,40 @@ puts "<head>"
 puts "<title>weekgrid.rb</title>"
 puts %{
 <style>
+  /*
+  @page {
+    size: B5;
+    margin: 1cm;
+  }
+  */
   html, body {
-      width: 100%;
-      max-width: 100%;
-      overflow-x: hidden;
-      margin: 0;
-      padding: 0;
+    /*
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+    */
   }
   body {
     font-family: monospace;
-    font-size: 10pt;
+    font-size: 7pt;
     margin: 0 auto;
   }
   table {
+    /*
+    width: 16cm;
+    */
     table-layout: fixed;
     border-collapse: collapse;
+    box-sizing: border-box;
     border-bottom: 1px solid black;
     th {
       font-size: 8pt;
     }
     th, td {
       text-align: center;
+      /*overflow-wrap: anywhere;*/
     }
     th.hour {
       border: 1px solid black;
@@ -55,11 +70,8 @@ puts %{
       padding: 0.14em;
     }
     td.square {
-      width: #{side};
-      min-width: #{side};
-      height: #{side};
-      min-height: #{side};
-      max-height: #{side};
+      width: #{w}; min-width: #{w}; max-width: #{w};
+      height: #{h}; min-height: #{h}; max-height: #{h};
     }
     th.day {
       font-size: 7pt;
@@ -83,44 +95,39 @@ puts "<body>"
   puts "<thead>"
   print '<tr>'
   print '<th class="hour">Zeit<br>heure</th>'
-  print '<th class="day" colspan="6">Montag<br>lundi</th>'
-  print '<th class="day" colspan="6">Dienstag<br>mardi</th>'
-  print '<th class="day" colspan="6">Mittwoch<br>mercredi</th>'
-  print '<th class="day" colspan="6">Donnerstag<br>jeudi</th>'
-  print '<th class="day" colspan="6">Freitag<br>vendredi</th>'
-  print '<th class="day" colspan="6">Samstag<br>samedi</th>'
-  print '<th class="day" colspan="6">Sonntag<br>dimanche</th>'
-  print '<th class="hour">Zeit<br>heure</th>'
+  print "<th class='day' colspan='#{day_squares}'>Montag<br>lundi</th>"
+  print "<th class='day' colspan='#{day_squares}'>Dienstag<br>mardi</th>"
+  print "<th class='day' colspan='#{day_squares}'>Mittwoch<br>mercredi</th>"
+  print "<th class='day' colspan='#{day_squares}'>Donnerstag<br>jeudi</th>"
+  print "<th class='day' colspan='#{day_squares}'>Freitag<br>vendredi</th>"
+  print "<th class='day' colspan='#{day_squares}'>Samstag<br>samedi</th>"
+  print "<th class='day' colspan='#{day_squares}'>Sonntag<br>dimanche</th>"
+  print "<th class='hour'>Zeit<br>heure</th>"
   print '</tr>'
   puts "</thead>"
 
   puts "<tbody>"
 
-  25.times do |i|
-    c = i == 24 ? 'lastrow' : ''
-    puts '<tr>'
-      print "<td class='hour'></td>"
-      7.times do |ci|
-        print "<td class='left square #{c}'></td>"
-        print "<td class='square #{c}'></td>"
-        print "<td class='square #{c}'></td>"
-        print "<td class='square #{c}'></td>"
-        print "<td class='square #{c}'></td>"
-        print "<td class='square #{c}'></td>"
-      end
-      print "<td class='hour'></td>"
-    puts '</tr>'
+  24.times do |i|
+
     puts '<tr>'
       print "<td class='hour'>#{'%02d00' % i}</td>"
       7.times do |ci|
-        print "<td class='left square #{c}'></td>"
-        print "<td class='square #{c}'></td>"
-        print "<td class='square #{c}'></td>"
-        print "<td class='square #{c}'></td>"
-        print "<td class='square #{c}'></td>"
-        print "<td class='square #{c}'></td>"
+        day_squares.times do |qi|
+          print "<td class='square #{qi == 0 ? 'left' : ''}'></td>"
+        end
       end
-      print "<td class='hour #{c}'>#{'%02d00' % i}</td>"
+      print "<td class='hour'>#{'%02d00' % i}</td>"
+    puts '</tr>'
+
+    puts '<tr>'
+      print "<td class='hour'></td>"
+      7.times do |ci|
+        day_squares.times do |qi|
+          print "<td class='square #{qi == 0 ? 'left' : ''}'></td>"
+        end
+      end
+      print "<td class='hour'></td>"
     puts '</tr>'
   end
 
