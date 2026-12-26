@@ -1,6 +1,6 @@
 
 #
-# calgrid.rb
+# monthgrid.rb
 
 require 'time'
 

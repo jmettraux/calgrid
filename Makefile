@@ -1,4 +1,4 @@
 
-generate:
-	ruby calgrid.rb > ~/Downloads/out.html
+month:
+	ruby monthgrid.rb > ~/Downloads/month.html
 
