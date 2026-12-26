@@ -4,8 +4,8 @@
 
 grey = '#777777'
 lightgrey = '#bbbbbb'
-h = '3.0mm'
-w = '4.5mm'
+hh = '2.8mm'
+ww = '4.9mm'
 day_squares = 6
 
 puts "<!DOCTYPE html>"
@@ -50,7 +50,9 @@ puts %{
       /*overflow-wrap: anywhere;*/
     }
     th.hour {
+      font-size: 6pt;
       border: 1px solid black;
+      padding: 0 0.7em;
     }
     th.day {
       border: 1px solid black;
@@ -70,14 +72,17 @@ puts %{
       padding: 0.14em;
     }
     td.square {
-      width: #{w}; min-width: #{w}; max-width: #{w};
-      height: #{h}; min-height: #{h}; max-height: #{h};
+      width: #{ww}; min-width: #{ww}; max-width: #{ww};
+      height: #{hh}; min-height: #{hh}; max-height: #{hh};
     }
     th.day {
       font-size: 7pt;
       text-align: left;
       vertical-align: top;
       padding: 0.42em;
+    }
+    td.square.h6a, td.square.h12a, td.square.h18a {
+      border-top: 1px solid #{lightgrey};
     }
   }
 </style>
@@ -88,7 +93,7 @@ puts "<body>"
 
 #puts "<h1>#{t.strftime('%Y %B')}</h1>"
 
-2.times do
+2.times do |ti|
 
   puts "<table>"
 
@@ -111,20 +116,21 @@ puts "<body>"
   24.times do |i|
 
     puts '<tr>'
-      print "<td class='hour'>#{'%02d00' % i}</td>"
+      t = i == 0 ? '' : ('%02d00' % i)
+      print "<td class='hour'>#{t}</td>"
       7.times do |ci|
         day_squares.times do |qi|
-          print "<td class='square #{qi == 0 ? 'left' : ''}'></td>"
+          print "<td class='square #{qi == 0 ? 'left' : ''} h#{i}a'></td>"
         end
       end
-      print "<td class='hour'>#{'%02d00' % i}</td>"
+      print "<td class='hour'>#{t}</td>"
     puts '</tr>'
 
     puts '<tr>'
       print "<td class='hour'></td>"
       7.times do |ci|
         day_squares.times do |qi|
-          print "<td class='square #{qi == 0 ? 'left' : ''}'></td>"
+          print "<td class='square #{qi == 0 ? 'left' : ''} h#{i}b'></td>"
         end
       end
       print "<td class='hour'></td>"
@@ -134,6 +140,8 @@ puts "<body>"
   puts "</tbody>"
 
   puts "</table>"
+
+  puts "<br>" if ti == 0
 end
 
 puts "</body>"
