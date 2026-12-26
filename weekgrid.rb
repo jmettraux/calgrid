@@ -5,7 +5,7 @@
 # print at 63% scale in Chrome
 
 grey = '#777777'
-lightgrey = '#bbbbbb'
+lightgrey = '#aaaaaa'
 hh = '3.0mm'
 ww = '4.9mm'
 day_squares = 6
@@ -76,6 +76,7 @@ puts %{
     td.square {
       width: #{ww}; min-width: #{ww}; max-width: #{ww};
       height: #{hh}; min-height: #{hh}; max-height: #{hh};
+      color: #{grey};
     }
     th.day {
       font-size: 7pt;
@@ -122,7 +123,14 @@ puts "<body>"
       print "<td class='hour'>#{t}</td>"
       7.times do |ci|
         day_squares.times do |qi|
-          print "<td class='square #{qi == 0 ? 'left' : ''} h#{i}a'></td>"
+          print "<td class='square #{qi == 0 ? 'left' : ''} h#{i}a'>"
+          print i.to_s \
+            if i > 0 && (i % 3) == 0 && ci == 2 && qi == (day_squares - 1)
+          #print i.to_s \
+          #  if [ 7, 9, 13, 18, 20 ].include?(i) && ci == 4 && qi == (day_squares - 1)
+          print i.to_s \
+            if i > 0 && (i % 2) == 0 && ci == 4 && qi == (day_squares - 1)
+          print '</td>'
         end
       end
       print "<td class='hour'>#{t}</td>"
