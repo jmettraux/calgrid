@@ -2,9 +2,11 @@
 #
 # weekgrid.rb
 
+# print at 63% scale in Chrome
+
 grey = '#777777'
 lightgrey = '#bbbbbb'
-hh = '2.8mm'
+hh = '3.0mm'
 ww = '4.9mm'
 day_squares = 6
 
