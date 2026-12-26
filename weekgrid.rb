@@ -124,12 +124,14 @@ puts "<body>"
       7.times do |ci|
         day_squares.times do |qi|
           print "<td class='square #{qi == 0 ? 'left' : ''} h#{i}a'>"
-          print i.to_s \
-            if i > 0 && (i % 3) == 0 && ci == 2 && qi == (day_squares - 1)
-          #print i.to_s \
-          #  if [ 7, 9, 13, 18, 20 ].include?(i) && ci == 4 && qi == (day_squares - 1)
-          print i.to_s \
-            if i > 0 && (i % 2) == 0 && ci == 4 && qi == (day_squares - 1)
+          if qi == (day_squares - 1)
+            print i.to_s \
+              if i > 0 && [ 6, 12, 13, 18, 20 ].include?(i) && ci == 1
+            print i.to_s \
+              if i > 0 && [ 3, 9, 15, 21 ].include?(i) && ci == 2
+            print i.to_s \
+              if i > 0 && (i % 2) == 0 && ci == 4
+          end
           print '</td>'
         end
       end
