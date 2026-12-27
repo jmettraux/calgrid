@@ -85,7 +85,7 @@ puts %{
       vertical-align: top;
       padding: 0.42em;
     }
-    td.square.h6a, td.square.h12a, td.square.h18a {
+    td.square.h6a, td.square.h12a, td.square.h13a, td.square.h18a {
       border-top: 1px solid #{noongrey};
     }
     tr.top {
