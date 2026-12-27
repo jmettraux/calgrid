@@ -87,6 +87,23 @@ puts %{
     td.square.h6a, td.square.h12a, td.square.h18a {
       border-top: 1px solid #{lightgrey};
     }
+    tr.top {
+      th {
+        border: 0;
+        font-weight: normal;
+        padding-bottom: 0.77em;
+      }
+      th.army {
+        text-align: left;
+      }
+      th.title {
+        font-weight: bold;
+        text-align: center;
+      }
+      th.form {
+        text-align: right;
+      }
+    }
   }
 </style>
   }.strip
@@ -101,17 +118,25 @@ puts "<body>"
   puts "<table>"
 
   puts "<thead>"
+  tcs = 2 + 7 * day_squares
+  cs = tcs / 3
+  cs1 = tcs - 2 * cs
+  print '<tr class="top">'
+  puts   "<th class='army' colspan='#{cs}'>SCHWEIZERISCHE ARMEE / ARMEE SUISSE</th>"
+  puts   "<th class='title' colspan='#{cs1}'>ARBEITSPLAN / PLAN DE TRAVAIL</th>"
+  puts   "<th class='form' colspan='#{cs}'>Form 6.17</th>"
+  puts '<tr>'
   print '<tr>'
-  print '<th class="hour">Zeit<br>heure</th>'
-  print "<th class='day' colspan='#{day_squares}'>Montag<br>lundi</th>"
-  print "<th class='day' colspan='#{day_squares}'>Dienstag<br>mardi</th>"
-  print "<th class='day' colspan='#{day_squares}'>Mittwoch<br>mercredi</th>"
-  print "<th class='day' colspan='#{day_squares}'>Donnerstag<br>jeudi</th>"
-  print "<th class='day' colspan='#{day_squares}'>Freitag<br>vendredi</th>"
-  print "<th class='day' colspan='#{day_squares}'>Samstag<br>samedi</th>"
-  print "<th class='day' colspan='#{day_squares}'>Sonntag<br>dimanche</th>"
-  print "<th class='hour'>Zeit<br>heure</th>"
-  print '</tr>'
+  print   '<th class="hour">Zeit<br>heure</th>'
+  print   "<th class='day' colspan='#{day_squares}'>Montag<br>lundi</th>"
+  print   "<th class='day' colspan='#{day_squares}'>Dienstag<br>mardi</th>"
+  print   "<th class='day' colspan='#{day_squares}'>Mittwoch<br>mercredi</th>"
+  print   "<th class='day' colspan='#{day_squares}'>Donnerstag<br>jeudi</th>"
+  print   "<th class='day' colspan='#{day_squares}'>Freitag<br>vendredi</th>"
+  print   "<th class='day' colspan='#{day_squares}'>Samstag<br>samedi</th>"
+  print   "<th class='day' colspan='#{day_squares}'>Sonntag<br>dimanche</th>"
+  print   "<th class='hour'>Zeit<br>heure</th>"
+  puts '</tr>'
   puts "</thead>"
 
   puts "<tbody>"
