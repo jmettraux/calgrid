@@ -5,7 +5,8 @@
 # print at 63% scale in Chrome
 
 grey = '#777777'
-lightgrey = '#aaaaaa'
+lightgrey = '#e0e0e0'
+noongrey = '#dddddd'
 hh = '3.0mm'
 ww = '4.9mm'
 day_squares = 6
@@ -85,7 +86,7 @@ puts %{
       padding: 0.42em;
     }
     td.square.h6a, td.square.h12a, td.square.h18a {
-      border-top: 1px solid #{lightgrey};
+      border-top: 1px solid #{noongrey};
     }
     tr.top {
       th {
